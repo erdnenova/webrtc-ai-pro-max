@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebRTC AI Transcript</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>WebRTC AI Transcript</h1>
+        <p class="subtitle">Локальный звонок с live-транскрипцией и редакцией персональных данных</p>
+      </div>
+      <p id="status" class="status">Введите имя комнаты, чтобы начать звонок.</p>
+    </header>
+
+    <form id="join-form" class="join-card">
+      <input id="room-input" placeholder="Имя комнаты" autocomplete="off" required />
+      <button type="submit" class="btn btn-primary">Войти</button>
+    </form>
+
+    <section id="call-panel" class="call-layout" hidden>
+      <div class="card card-video">
+        <div class="card-head">
+          <h2>Видеосвязь</h2>
+          <span class="badge badge-video">WebRTC</span>
+        </div>
+        <div class="video-stage">
+          <video id="remote-video" autoplay playsinline></video>
+          <div class="local-video-wrap">
+            <video id="local-video" autoplay playsinline muted></video>
+          </div>
+          <audio id="remote-audio" autoplay></audio>
+        </div>
+        <div class="video-actions">
+          <button id="filter-btn" type="button" class="btn btn-secondary is-active" aria-pressed="true">Маска: котик</button>
+          <button id="mute-btn" type="button" class="btn btn-secondary" aria-pressed="false">Отключить микрофон</button>
+          <button id="hangup-btn" type="button" class="btn btn-danger">Завершить звонок</button>
+        </div>
+      </div>
+
+      <div class="side-column">
+        <div class="card card-transcript">
+          <div class="card-head">
+            <h2>Транскрипт</h2>
+            <span class="badge badge-transcript">live · ПДн → ****</span>
+          </div>
+          <div id="transcript" class="scroll-area"></div>
+        </div>
+
+        <div class="card card-chat">
+          <div class="card-head">
+            <h2>Чат</h2>
+            <span class="badge badge-chat">сообщения</span>
+          </div>
+          <div id="chat-messages" class="scroll-area"></div>
+          <form id="chat-form" class="chat-form">
+            <input id="chat-input" placeholder="Сообщение" autocomplete="off" required />
+            <button type="submit" class="btn btn-chat">Отправить</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

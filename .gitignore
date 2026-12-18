@@ -1,0 +1,15 @@
+# Python / venv
+.venv/
+__pycache__/
+*.py[cod]
+
+# Локальные артефакты
+.DS_Store
+.env
+.env.*
+*.log
+transcripts/
+.unipi/
+
+# Внутренние исторические заметки (не для публикации)
+docs/superpowers/
